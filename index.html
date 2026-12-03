@@ -4,14 +4,25 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Пушин — новогодняя кухня</title>
-  <meta name="description" content="Новогодние рецепты от Пушина: уютные, красивые и без паники у плиты. Неофициальный фан-проект.">
+  <meta name="description" content="Новогодние рецепты Пушин: уютные, красивые и без паники у плиты. Неофициальный фан-проект.">
   <meta name="theme-color" content="#FFF9F1">
+  <meta property="og:title" content="Пушин — новогодняя кухня">
+  <meta property="og:description" content="Семь новогодних рецептов, план без суеты и чат с Пушин. Неофициальный фан-проект.">
+  <meta property="og:type" content="website">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Marmelad&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
-  <script>document.documentElement.classList.remove('no-js');document.documentElement.classList.add('js');</script>
+  <script>
+    document.documentElement.classList.remove('no-js');
+    document.documentElement.classList.add('js');
+    window.setTimeout(function () {
+      if (!document.querySelector('.reveal.is-visible')) {
+        document.documentElement.classList.add('reveal-fallback');
+      }
+    }, 1400);
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main">Перейти к содержимому</a>
@@ -37,13 +48,27 @@
         <rect x="21.5" y="26.2" width="21" height="5.4" rx="2.7" fill="#FFF8EF" stroke="#EAD7CF" stroke-width="1.1"/>
         <path d="M27 14.5c.9-1.6 2.5-2.3 4.2-2.2" fill="none" stroke="#F3DFD5" stroke-width="1.4" stroke-linecap="round"/>
       </symbol>
+      <symbol id="i-arrow" viewBox="0 0 20 20"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7"/><path d="M10 6v4.4l2.8 1.7"/></symbol>
+      <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.35-7-9.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 7 3.5C19 15.65 12 20 12 20Z"/></symbol>
+      <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5.5h16v11H9l-5 4v-15Z"/><path d="M8 9h8M8 12.5h5"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+      <symbol id="i-send" viewBox="0 0 24 24"><path d="m4 11 16-7-6 16-3.2-6.8L4 11Z"/><path d="M10.8 13.2 20 4"/></symbol>
+      <symbol id="i-check" viewBox="0 0 20 20"><path d="m4 10.5 4 4 8-9"/></symbol>
+      <symbol id="i-photo" viewBox="0 0 32 32"><path d="M6 10.5h4l2-3h8l2 3h4a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2Z"/><circle cx="16" cy="17" r="4.2"/></symbol>
+      <symbol id="p-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1.2 11H6.2L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></symbol>
+      <symbol id="p-moon" viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="6.5"/><path d="M12 7c.2-2 1.4-3.2 3.2-3.6"/><path d="M15.2 3.4c1.5-.5 2.8-.1 3.5.7"/></symbol>
+      <symbol id="p-pot" viewBox="0 0 24 24"><path d="M4 10h16v6a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3v-6Z"/><path d="M9 6c0-1 1-1.4 1-2.4M13 6c0-1 1-1.4 1-2.4"/></symbol>
+      <symbol id="p-star" viewBox="0 0 24 24"><path d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z"/><path d="M18.5 16.5 19 18l1.5.5-1.5.5-.5 1.5-.5-1.5L16.5 18l1.5-.5.5-1Z"/></symbol>
     </defs>
   </svg>
+
+  <div class="scroll-progress" data-scroll-progress aria-hidden="true"></div>
 
   <div class="page">
     <header class="site-header" data-header>
       <div class="container header-inner">
-        <a class="brand" href="#top">
+        <a class="brand" href="#top" aria-label="Пушин новогодняя кухня — на главную">
           <span class="brand-mark">
             <svg viewBox="0 0 64 64" aria-hidden="true"><use href="#cat-chef"/></svg>
           </span>
@@ -55,14 +80,15 @@
 
         <nav class="site-nav" aria-label="Основная навигация">
           <a href="#recipes">Меню</a>
-          <a href="#table">План</a>
-          <a href="#about">О проекте</a>
+          <a href="#plan">План</a>
+          <a href="#about">О Пушин</a>
         </nav>
 
-        <a class="btn btn-ghost btn-small" href="#recipes">
-          Рецепты
-          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5"/></svg>
-        </a>
+        <button class="btn btn-primary btn-small btn-chat" type="button" data-chat-open aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chat"/></svg>
+          <span class="label-long">Спросить Пушин</span>
+          <span class="label-short">Чат</span>
+        </button>
       </div>
     </header>
 
@@ -100,7 +126,7 @@
           <div class="hero-copy">
             <p class="eyebrow reveal">
               <span class="eyebrow-spark" aria-hidden="true">✦</span>
-              кухня Пушина · Новый год
+              кухня Пушин · Новый год
             </p>
 
             <h1 class="hero-title reveal" id="hero-title">
@@ -110,17 +136,27 @@
             </h1>
 
             <p class="hero-lead reveal">
-              …и мандаринами, конечно. Я&nbsp;Пушин — кот-кондитер и&nbsp;главный по&nbsp;праздничному настроению. Здесь живут рецепты, которые получаются с&nbsp;первого раза, выглядят как с&nbsp;картинки и&nbsp;пахнут так, что гости приходят раньше времени.
+              …и мандаринами, конечно. Я&nbsp;Пушин — кошка-кондитер и&nbsp;главная по&nbsp;праздничному настроению. Здесь живут рецепты, которые получаются с&nbsp;первого раза, выглядят как с&nbsp;картинки и&nbsp;пахнут так, что гости приходят раньше времени.
             </p>
 
             <div class="hero-actions reveal">
               <a class="btn btn-primary" href="#recipes">
                 К рецептам
                 <span class="btn-arrow" aria-hidden="true">
-                  <svg viewBox="0 0 20 20"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5"/></svg>
+                  <svg viewBox="0 0 20 20"><use href="#i-arrow"/></svg>
                 </span>
               </a>
               <p class="hero-note"><span aria-hidden="true">♡</span> Без сложных терминов и паники у плиты</p>
+            </div>
+
+            <div class="hero-countdown reveal" aria-label="Отсчёт до Нового года">
+              <p class="countdown-label">до Нового года</p>
+              <div class="countdown" data-countdown>
+                <span class="countdown-unit"><b data-days>—</b><small>дн.</small></span>
+                <span class="countdown-unit"><b data-hours>—</b><small>ч.</small></span>
+                <span class="countdown-unit"><b data-minutes>—</b><small>мин.</small></span>
+                <span class="countdown-unit"><b data-seconds>—</b><small>сек.</small></span>
+              </div>
             </div>
 
             <ul class="hero-tags reveal" aria-label="Разделы меню">
@@ -135,22 +171,23 @@
             <span class="sparkle sparkle-one" aria-hidden="true"></span>
             <span class="sparkle sparkle-two" aria-hidden="true"></span>
 
-            <figure class="photo-frame" data-photo-frame>
-              <span class="tape" aria-hidden="true"></span>
-              <div class="photo-media">
-                <div class="photo-placeholder">
-                  <span class="placeholder-icon" aria-hidden="true">
-                    <svg viewBox="0 0 32 32"><path d="M6 10.5h4l2-3h8l2 3h4a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="16" cy="17" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
-                  </span>
-                  <span class="placeholder-label">Пушин уже на кухне</span>
-                  <span class="placeholder-file">images/hero-pusheen-chef.jpg</span>
+            <div class="hero-float">
+              <figure class="photo-frame hero-frame" data-photo-frame>
+                <span class="cat-banner cat-banner--top" aria-hidden="true"></span>
+                <div class="media-inner hero-media">
+                  <div class="photo-placeholder" aria-hidden="true">
+                    <svg class="placeholder-icon" viewBox="0 0 32 32"><use href="#i-photo"/></svg>
+                    <span class="placeholder-label">Пушин уже на кухне</span>
+                  </div>
+                  <img src="images/hero-pusheen-chef.jpg" alt="Пушин в поварском колпаке и фартуке держит тарелку с хлебом" width="712" height="581" loading="eager" decoding="async" data-photo>
+                  <span class="photo-sticker">на кухне</span>
                 </div>
-                <img src="images/hero-pusheen-chef.jpg" alt="Пушин в поварском колпаке и фартуке держит тарелку с хлебом" width="712" height="581" loading="eager" decoding="async" data-photo>
-              </div>
-              <figcaption class="photo-caption">
-                Пушин уже сервирует. Гости ещё выбирают, что надеть.
-              </figcaption>
-            </figure>
+                <span class="cat-banner cat-banner--bottom" aria-hidden="true"></span>
+                <figcaption class="photo-caption">
+                  Пушин уже сервирует. Гости ещё выбирают, что надеть.
+                </figcaption>
+              </figure>
+            </div>
 
             <div class="photo-seal" aria-hidden="true">
               <svg viewBox="0 0 160 160">
@@ -167,10 +204,35 @@
                 </g>
               </svg>
             </div>
+
+            <div class="hero-note-card" aria-hidden="true">
+              <span class="hero-note-star">✦</span>
+              <p><strong>сегодня на кухне</strong>мандарины, корица и немного волшебства</p>
+            </div>
           </div>
         </div>
       </section>
 
+      <div class="festive-band" aria-hidden="true">
+        <div class="festive-track">
+          <img src="images/pusheen-new-year-banner.png" alt="" width="840" height="256" loading="lazy" decoding="async">
+          <img src="images/pusheen-new-year-banner.png" alt="" width="840" height="256" loading="lazy" decoding="async">
+          <img src="images/pusheen-new-year-banner.png" alt="" width="840" height="256" loading="lazy" decoding="async">
+          <img src="images/pusheen-new-year-banner.png" alt="" width="840" height="256" loading="lazy" decoding="async">
+          <img src="images/pusheen-new-year-banner.png" alt="" width="840" height="256" loading="lazy" decoding="async">
+          <img src="images/pusheen-new-year-banner.png" alt="" width="840" height="256" loading="lazy" decoding="async">
+          <img src="images/pusheen-new-year-banner.png" alt="" width="840" height="256" loading="lazy" decoding="async">
+          <img src="images/pusheen-new-year-banner.png" alt="" width="840" height="256" loading="lazy" decoding="async">
+          <img src="images/pusheen-new-year-banner.png" alt="" width="840" height="256" loading="lazy" decoding="async">
+          <img src="images/pusheen-new-year-banner.png" alt="" width="840" height="256" loading="lazy" decoding="async">
+          <img src="images/pusheen-new-year-banner.png" alt="" width="840" height="256" loading="lazy" decoding="async">
+          <img src="images/pusheen-new-year-banner.png" alt="" width="840" height="256" loading="lazy" decoding="async">
+          <img src="images/pusheen-new-year-banner.png" alt="" width="840" height="256" loading="lazy" decoding="async">
+          <img src="images/pusheen-new-year-banner.png" alt="" width="840" height="256" loading="lazy" decoding="async">
+          <img src="images/pusheen-new-year-banner.png" alt="" width="840" height="256" loading="lazy" decoding="async">
+          <img src="images/pusheen-new-year-banner.png" alt="" width="840" height="256" loading="lazy" decoding="async">
+        </div>
+      </div>
       <section class="section recipes" id="recipes" aria-labelledby="recipes-title">
         <div class="section-glow section-glow-left" aria-hidden="true"></div>
         <div class="container">
@@ -183,23 +245,39 @@
               Стол, за которым <span class="accent-word">тепло</span>
             </h2>
             <p class="section-lead">
-              Никаких редких продуктов и техник из телепередач. Семь блюд, которые собираются за один вечер и выглядят так, будто вы готовили неделю. Я проверял. Лапой.
+              Никаких редких продуктов и техник из телепередач. Семь блюд, которые собираются за один вечер и выглядят так, будто вы готовили неделю. Каждое я проверила на голодных гостях — они просят добавки.
             </p>
           </header>
 
+          <div class="recipe-toolbar reveal">
+            <div class="recipe-filter" role="group" aria-label="Фильтр рецептов">
+              <button class="filter-chip is-active" type="button" data-filter="all" aria-pressed="true">Все</button>
+              <button class="filter-chip" type="button" data-filter="salad" aria-pressed="false">Салаты</button>
+              <button class="filter-chip" type="button" data-filter="hot" aria-pressed="false">Горячее</button>
+              <button class="filter-chip" type="button" data-filter="dessert" aria-pressed="false">Десерты</button>
+              <button class="filter-chip" type="button" data-filter="drink" aria-pressed="false">Напитки</button>
+            </div>
+            <p class="filter-count"><span data-filter-count>7</span> блюд</p>
+          </div>
+          <p class="sr-only" role="status" aria-live="polite" data-filter-status></p>
+
           <div class="recipe-grid">
-            <article class="recipe-card recipe-card--feature reveal" data-category="salad">
-              <figure class="recipe-media" data-photo-frame style="--ratio: 16 / 10;">
-                <div class="photo-placeholder recipe-placeholder">
-                  <span class="placeholder-icon" aria-hidden="true">
-                    <svg viewBox="0 0 32 32"><path d="M6 10.5h4l2-3h8l2 3h4a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="16" cy="17" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
-                  </span>
-                  <span class="placeholder-label">Пушин пробует мёд</span>
-                  <span class="placeholder-file">images/salad-pusheen-honey.jpg</span>
+            <article class="recipe-card recipe-card--feature reveal" data-category="salad" data-recipe-card data-tilt>
+              <figure class="recipe-media" data-photo-frame>
+                <span class="cat-banner cat-banner--top" aria-hidden="true"></span>
+                <div class="media-inner">
+                  <div class="photo-placeholder" aria-hidden="true">
+                    <svg class="placeholder-icon" viewBox="0 0 32 32"><use href="#i-photo"/></svg>
+                    <span class="placeholder-label">Пушин пробует мёд</span>
+                  </div>
+                  <img src="images/salad-pusheen-honey.jpg" alt="Пушин в фартуке пробует мёд с деревянной ложки" width="457" height="400" loading="lazy" decoding="async" data-photo>
+                  <span class="recipe-tag">салат</span>
+                  <span class="recipe-time"><svg viewBox="0 0 20 20" aria-hidden="true"><use href="#i-clock"/></svg>15 минут</span>
+                  <button class="save-btn" type="button" data-save="salad" aria-pressed="false" aria-label="Сохранить рецепт «Мандариновый салат с фетой»">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-heart"/></svg>
+                  </button>
                 </div>
-                <img src="images/salad-pusheen-honey.jpg" alt="Пушин в фартуке пробует мёд с деревянной ложки" width="457" height="400" loading="lazy" decoding="async" data-photo>
-                <span class="recipe-tag">салат</span>
-                <span class="recipe-time"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 6v4.4l2.8 1.7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>15 минут</span>
+                <span class="cat-banner cat-banner--bottom" aria-hidden="true"></span>
               </figure>
               <div class="recipe-body">
                 <p class="recipe-kicker">салаты · на 4 порции</p>
@@ -235,18 +313,22 @@
               </div>
             </article>
 
-            <article class="recipe-card reveal" data-category="salad">
-              <figure class="recipe-media" data-photo-frame style="--ratio: 5 / 4;">
-                <div class="photo-placeholder recipe-placeholder">
-                  <span class="placeholder-icon" aria-hidden="true">
-                    <svg viewBox="0 0 32 32"><path d="M6 10.5h4l2-3h8l2 3h4a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="16" cy="17" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
-                  </span>
-                  <span class="placeholder-label">Пушин на кухне</span>
-                  <span class="placeholder-file">images/olivier-pusheen-baking.jpg</span>
+            <article class="recipe-card reveal" data-category="salad" data-recipe-card data-tilt>
+              <figure class="recipe-media" data-photo-frame>
+                <span class="cat-banner cat-banner--top" aria-hidden="true"></span>
+                <div class="media-inner">
+                  <div class="photo-placeholder" aria-hidden="true">
+                    <svg class="placeholder-icon" viewBox="0 0 32 32"><use href="#i-photo"/></svg>
+                    <span class="placeholder-label">Пушин на кухне</span>
+                  </div>
+                  <img src="images/olivier-pusheen-baking.jpg" alt="Пушин в поварском колпаке и фартуке среди принадлежностей для выпечки" width="488" height="445" loading="lazy" decoding="async" data-photo>
+                  <span class="recipe-tag">салат</span>
+                  <span class="recipe-time"><svg viewBox="0 0 20 20" aria-hidden="true"><use href="#i-clock"/></svg>40 минут</span>
+                  <button class="save-btn" type="button" data-save="olivier" aria-pressed="false" aria-label="Сохранить рецепт «Оливье как у бабушки»">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-heart"/></svg>
+                  </button>
                 </div>
-                <img src="images/olivier-pusheen-baking.jpg" alt="Пушин в поварском колпаке и фартуке среди принадлежностей для выпечки" width="488" height="445" loading="lazy" decoding="async" data-photo>
-                <span class="recipe-tag">салат</span>
-                <span class="recipe-time"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 6v4.4l2.8 1.7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>40 минут</span>
+                <span class="cat-banner cat-banner--bottom" aria-hidden="true"></span>
               </figure>
               <div class="recipe-body">
                 <p class="recipe-kicker">салаты · на 6 порций</p>
@@ -281,18 +363,22 @@
               </div>
             </article>
 
-            <article class="recipe-card reveal" data-category="hot">
-              <figure class="recipe-media" data-photo-frame style="--ratio: 5 / 4;">
-                <div class="photo-placeholder recipe-placeholder">
-                  <span class="placeholder-icon" aria-hidden="true">
-                    <svg viewBox="0 0 32 32"><path d="M6 10.5h4l2-3h8l2 3h4a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="16" cy="17" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
-                  </span>
-                  <span class="placeholder-label">Пушин у духовки</span>
-                  <span class="placeholder-file">images/chicken-pusheen-oven.jpg</span>
+            <article class="recipe-card reveal" data-category="hot" data-recipe-card data-tilt>
+              <figure class="recipe-media" data-photo-frame>
+                <span class="cat-banner cat-banner--top" aria-hidden="true"></span>
+                <div class="media-inner">
+                  <div class="photo-placeholder" aria-hidden="true">
+                    <svg class="placeholder-icon" viewBox="0 0 32 32"><use href="#i-photo"/></svg>
+                    <span class="placeholder-label">Пушин у духовки</span>
+                  </div>
+                  <img src="images/chicken-pusheen-oven.jpg" alt="Пушин в поварском колпаке заглядывает в духовку с печеньем" width="763" height="703" loading="lazy" decoding="async" data-photo>
+                  <span class="recipe-tag">горячее</span>
+                  <span class="recipe-time"><svg viewBox="0 0 20 20" aria-hidden="true"><use href="#i-clock"/></svg>1 ч 20 мин</span>
+                  <button class="save-btn" type="button" data-save="chicken" aria-pressed="false" aria-label="Сохранить рецепт «Курица с мандаринами»">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-heart"/></svg>
+                  </button>
                 </div>
-                <img src="images/chicken-pusheen-oven.jpg" alt="Пушин в поварском колпаке заглядывает в духовку с печеньем" width="763" height="703" loading="lazy" decoding="async" data-photo>
-                <span class="recipe-tag">горячее</span>
-                <span class="recipe-time"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 6v4.4l2.8 1.7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>1 ч 20 мин</span>
+                <span class="cat-banner cat-banner--bottom" aria-hidden="true"></span>
               </figure>
               <div class="recipe-body">
                 <p class="recipe-kicker">горячее · на 4 порции</p>
@@ -327,19 +413,22 @@
                 </details>
               </div>
             </article>
-
-            <article class="recipe-card reveal" data-category="hot">
-              <figure class="recipe-media" data-photo-frame style="--ratio: 16 / 10;">
-                <div class="photo-placeholder recipe-placeholder">
-                  <span class="placeholder-icon" aria-hidden="true">
-                    <svg viewBox="0 0 32 32"><path d="M6 10.5h4l2-3h8l2 3h4a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="16" cy="17" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
-                  </span>
-                  <span class="placeholder-label">Пушин замешивает тесто</span>
-                  <span class="placeholder-file">images/croquettes-pusheen-mixing.jpg</span>
+            <article class="recipe-card reveal" data-category="hot" data-recipe-card data-tilt>
+              <figure class="recipe-media" data-photo-frame>
+                <span class="cat-banner cat-banner--top" aria-hidden="true"></span>
+                <div class="media-inner">
+                  <div class="photo-placeholder" aria-hidden="true">
+                    <svg class="placeholder-icon" viewBox="0 0 32 32"><use href="#i-photo"/></svg>
+                    <span class="placeholder-label">Пушин замешивает тесто</span>
+                  </div>
+                  <img src="images/croquettes-pusheen-mixing.jpg" alt="Пушин размешивает тесто в розовой миске, рядом маленькая Пушин" width="479" height="434" loading="lazy" decoding="async" data-photo>
+                  <span class="recipe-tag">горячее</span>
+                  <span class="recipe-time"><svg viewBox="0 0 20 20" aria-hidden="true"><use href="#i-clock"/></svg>50 минут</span>
+                  <button class="save-btn" type="button" data-save="croquettes" aria-pressed="false" aria-label="Сохранить рецепт «Картофельные крокеты»">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-heart"/></svg>
+                  </button>
                 </div>
-                <img src="images/croquettes-pusheen-mixing.jpg" alt="Пушин размешивает тесто в розовой миске, рядом маленький пушистый кот" width="479" height="434" loading="lazy" decoding="async" data-photo>
-                <span class="recipe-tag">горячее</span>
-                <span class="recipe-time"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 6v4.4l2.8 1.7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>50 минут</span>
+                <span class="cat-banner cat-banner--bottom" aria-hidden="true"></span>
               </figure>
               <div class="recipe-body">
                 <p class="recipe-kicker">горячее · на 6 порций</p>
@@ -375,18 +464,22 @@
               </div>
             </article>
 
-            <article class="recipe-card reveal" data-category="dessert">
-              <figure class="recipe-media" data-photo-frame style="--ratio: 1 / 1;">
-                <div class="photo-placeholder recipe-placeholder">
-                  <span class="placeholder-icon" aria-hidden="true">
-                    <svg viewBox="0 0 32 32"><path d="M6 10.5h4l2-3h8l2 3h4a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="16" cy="17" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
-                  </span>
-                  <span class="placeholder-label">Пушин с молоком</span>
-                  <span class="placeholder-file">images/cheesecake-pusheen-milk.jpg</span>
+            <article class="recipe-card reveal" data-category="dessert" data-recipe-card data-tilt>
+              <figure class="recipe-media" data-photo-frame>
+                <span class="cat-banner cat-banner--top" aria-hidden="true"></span>
+                <div class="media-inner">
+                  <div class="photo-placeholder" aria-hidden="true">
+                    <svg class="placeholder-icon" viewBox="0 0 32 32"><use href="#i-photo"/></svg>
+                    <span class="placeholder-label">Пушин с молоком</span>
+                  </div>
+                  <img src="images/cheesecake-pusheen-milk.jpg" alt="Пушин в колпаке размешивает кашу в розовой миске рядом с молоком" width="765" height="708" loading="lazy" decoding="async" data-photo>
+                  <span class="recipe-tag">десерт</span>
+                  <span class="recipe-time"><svg viewBox="0 0 20 20" aria-hidden="true"><use href="#i-clock"/></svg>30 мин + ночь</span>
+                  <button class="save-btn" type="button" data-save="cheesecake" aria-pressed="false" aria-label="Сохранить рецепт «Мандариновый чизкейк»">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-heart"/></svg>
+                  </button>
                 </div>
-                <img src="images/cheesecake-pusheen-milk.jpg" alt="Пушин в колпаке размешивает кашу в розовой миске рядом с молоком" width="765" height="708" loading="lazy" decoding="async" data-photo>
-                <span class="recipe-tag">десерт</span>
-                <span class="recipe-time"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 6v4.4l2.8 1.7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>30 мин + ночь</span>
+                <span class="cat-banner cat-banner--bottom" aria-hidden="true"></span>
               </figure>
               <div class="recipe-body">
                 <p class="recipe-kicker">десерты · на 8 порций</p>
@@ -423,18 +516,22 @@
               </div>
             </article>
 
-            <article class="recipe-card reveal" data-category="dessert">
-              <figure class="recipe-media" data-photo-frame style="--ratio: 4 / 3;">
-                <div class="photo-placeholder recipe-placeholder">
-                  <span class="placeholder-icon" aria-hidden="true">
-                    <svg viewBox="0 0 32 32"><path d="M6 10.5h4l2-3h8l2 3h4a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="16" cy="17" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
-                  </span>
-                  <span class="placeholder-label">Пушин в снегу</span>
-                  <span class="placeholder-file">images/ice-cream-pusheen-snow.jpg</span>
+            <article class="recipe-card reveal" data-category="dessert" data-recipe-card data-tilt>
+              <figure class="recipe-media" data-photo-frame>
+                <span class="cat-banner cat-banner--top" aria-hidden="true"></span>
+                <div class="media-inner media-wide">
+                  <div class="photo-placeholder" aria-hidden="true">
+                    <svg class="placeholder-icon" viewBox="0 0 32 32"><use href="#i-photo"/></svg>
+                    <span class="placeholder-label">Пушин в снегу</span>
+                  </div>
+                  <img src="images/ice-cream-pusheen-snow.jpg" alt="Пушин в розово-белом полосатом шарфе на снегу" width="484" height="210" loading="lazy" decoding="async" data-photo>
+                  <span class="recipe-tag">десерт</span>
+                  <span class="recipe-time"><svg viewBox="0 0 20 20" aria-hidden="true"><use href="#i-clock"/></svg>20 мин + 5 ч</span>
+                  <button class="save-btn" type="button" data-save="icecream" aria-pressed="false" aria-label="Сохранить рецепт «Пломбир с малиной»">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-heart"/></svg>
+                  </button>
                 </div>
-                <img src="images/ice-cream-pusheen-snow.jpg" alt="Пушин в розово-белом полосатом шарфе на снегу" width="484" height="210" loading="lazy" decoding="async" data-photo>
-                <span class="recipe-tag">десерт</span>
-                <span class="recipe-time"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 6v4.4l2.8 1.7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>20 мин + 5 ч</span>
+                <span class="cat-banner cat-banner--bottom" aria-hidden="true"></span>
               </figure>
               <div class="recipe-body">
                 <p class="recipe-kicker">десерты · на 6 порций</p>
@@ -461,24 +558,28 @@
                       <li>Переложите в контейнер и заморозьте на 4–6 часов. Первые 2–3 часа перемешивайте раз в час, если хочется кремовой текстуры.</li>
                       <li>Подавайте с оставшимися ягодами.</li>
                     </ol>
-                    <p class="recipe-tip">Если размешивать лень — получится не пломбир, а очень честный снежок. Тоже неплохо.</p>
+                    <p class="recipe-tip">Если не перемешивать, текстура будет плотнее — тоже вкусно, просто иначе.</p>
                   </div>
                 </details>
               </div>
             </article>
 
-            <article class="recipe-card reveal" data-category="drink">
-              <figure class="recipe-media" data-photo-frame style="--ratio: 16 / 10;">
-                <div class="photo-placeholder recipe-placeholder">
-                  <span class="placeholder-icon" aria-hidden="true">
-                    <svg viewBox="0 0 32 32"><path d="M6 10.5h4l2-3h8l2 3h4a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="16" cy="17" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
-                  </span>
-                  <span class="placeholder-label">Пушин у камина</span>
-                  <span class="placeholder-file">images/cocoa-pusheen-fireplace.jpg</span>
+            <article class="recipe-card reveal" data-category="drink" data-recipe-card data-tilt>
+              <figure class="recipe-media" data-photo-frame>
+                <span class="cat-banner cat-banner--top" aria-hidden="true"></span>
+                <div class="media-inner media-wide">
+                  <div class="photo-placeholder" aria-hidden="true">
+                    <svg class="placeholder-icon" viewBox="0 0 32 32"><use href="#i-photo"/></svg>
+                    <span class="placeholder-label">Пушин у камина</span>
+                  </div>
+                  <img src="images/cocoa-pusheen-fireplace.jpg" alt="Пушин с кружкой у камина, рядом новогодние носки и подарки" width="779" height="377" loading="lazy" decoding="async" data-photo>
+                  <span class="recipe-tag">напиток</span>
+                  <span class="recipe-time"><svg viewBox="0 0 20 20" aria-hidden="true"><use href="#i-clock"/></svg>10 минут</span>
+                  <button class="save-btn" type="button" data-save="cocoa" aria-pressed="false" aria-label="Сохранить рецепт «Какао с маршмеллоу»">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-heart"/></svg>
+                  </button>
                 </div>
-                <img src="images/cocoa-pusheen-fireplace.jpg" alt="Пушин с кружкой у камина, рядом новогодние носки и подарки" width="779" height="377" loading="lazy" decoding="async" data-photo>
-                <span class="recipe-tag">напиток</span>
-                <span class="recipe-time"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 6v4.4l2.8 1.7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>10 минут</span>
+                <span class="cat-banner cat-banner--bottom" aria-hidden="true"></span>
               </figure>
               <div class="recipe-body">
                 <p class="recipe-kicker">напитки · на 2 порции</p>
@@ -505,21 +606,42 @@
                       <li>Добавьте шоколад и мешайте, пока он не растает. Варите 3–4 минуты.</li>
                       <li>Разлейте по кружкам, сверху — маршмеллоу, корица и всё, что делает вечер уютнее.</li>
                     </ol>
-                    <p class="recipe-tip">Маршмеллоу тонут. Это не баг, а праздник.</p>
+                    <p class="recipe-tip">Маршмеллоу быстро тонут — поэтому кладите их прямо перед подачей.</p>
                   </div>
                 </details>
+              </div>
+            </article>
+
+            <article class="chat-card reveal" data-chat-card>
+              <div class="chat-card-top">
+                <span class="chat-card-avatar">
+                  <img src="images/about-pusheen-portrait.jpg" alt="" width="560" height="560" loading="lazy" decoding="async">
+                </span>
+                <span class="chat-card-badge"><span aria-hidden="true">✦</span> подсказка</span>
+              </div>
+              <div class="chat-card-copy">
+                <p class="recipe-kicker">кухня подскажет</p>
+                <h3>Не знаете, что приготовить?</h3>
+                <p>Спросите меня. Помогу выбрать блюдо, заменю продукт в рецепте или придумаю что-то новое — чего на сайте ещё нет.</p>
+              </div>
+              <button class="btn btn-primary chat-card-btn" type="button" data-chat-open aria-haspopup="dialog">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chat"/></svg>
+                Спросить Пушин
+              </button>
+              <div class="chat-card-chips">
+                <button type="button" data-chat-open data-chat-prompt="Что приготовить за 30 минут?">за 30 минут</button>
+                <button type="button" data-chat-open data-chat-prompt="Придумай новогодний десерт">придумай десерт</button>
               </div>
             </article>
           </div>
 
           <p class="recipes-note reveal">
             <span aria-hidden="true">✦</span>
-            Все рецепты рассчитаны на обычную кухню и обычного человека. Если что-то пойдёт не по плану — зовите кота, он умеет делать вид, что так и задумано.
+            Все рецепты рассчитаны на обычную кухню и обычного человека. Если что-то пойдёт не по плану — напишите мне в чат, вместе найдём выход.
           </p>
         </div>
       </section>
-
-      <section class="section plan" id="table" aria-labelledby="plan-title">
+      <section class="section plan" id="plan" aria-labelledby="plan-title">
         <div class="section-glow section-glow-right" aria-hidden="true"></div>
         <div class="container">
           <header class="section-head section-head--center reveal">
@@ -531,56 +653,62 @@
               Как всё успеть и <span class="accent-word">не устать</span>
             </h2>
             <p class="section-lead">
-              Новогодний стол начинается не 31-го в шесть вечера, а за пару дней. Вот мой план: он проверен, и в нём есть место для отдыха.
+              Новогодний стол начинается не 31-го в шесть вечера, а за пару дней. Вот мой план: в нём есть место и для подготовки, и для отдыха.
             </p>
           </header>
 
-          <ol class="plan-list">
-            <li class="plan-item reveal">
-              <span class="plan-day">29 декабря</span>
-              <div class="plan-card">
-                <span class="plan-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 11H6.2L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
-                </span>
-                <h3>Закупиться и не забыть мандарины</h3>
-                <p>Купите продукты для праздничного стола и возьмите мандаринов в двойном количестве. Половина исчезнет до праздника — это норма.</p>
-              </div>
-            </li>
-            <li class="plan-item reveal">
-              <span class="plan-day">30 декабря</span>
-              <div class="plan-card">
-                <span class="plan-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="6.5"/><path d="M12 7c.2-2 1.4-3.2 3.2-3.6"/><path d="M15.2 3.4c1.5-.5 2.8-.1 3.5.7"/></svg>
-                </span>
-                <h3>Сделать то, что может подождать</h3>
-                <p>Соберите чизкейк и уберите в холодильник. Крокеты слепите и заморозьте. Курицу замаринуйте — пусть пропитывается.</p>
-              </div>
-            </li>
-            <li class="plan-item reveal">
-              <span class="plan-day">31 декабря, утро</span>
-              <div class="plan-card">
-                <span class="plan-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24"><path d="M4 10h16v6a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3v-6Z"/><path d="M9 6c0-1 1-1.4 1-2.4M13 6c0-1 1-1.4 1-2.4"/></svg>
-                </span>
-                <h3>Отварить овощи и не паниковать</h3>
-                <p>Сварите картофель, морковь и яйца для оливье. Остудите. Нарежьте всё заранее и уберите в контейнеры.</p>
-              </div>
-            </li>
-            <li class="plan-item reveal">
-              <span class="plan-day">31 декабря, вечер</span>
-              <div class="plan-card">
-                <span class="plan-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24"><path d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z"/><path d="M18.5 16.5 19 18l1.5.5-1.5.5-.5 1.5-.5-1.5L16.5 18l1.5-.5.5-1Z"/></svg>
-                </span>
-                <h3>Собрать, разогреть, включить гирлянду</h3>
-                <p>Курицу — в духовку за 1,5 часа до гостей. Салаты заправьте в последний момент. Какао сварите, когда все уже сидят за столом.</p>
-              </div>
-            </li>
-          </ol>
+          <div class="plan-timeline">
+            <ol class="plan-list">
+              <li class="plan-item reveal">
+                <span class="plan-day"><span aria-hidden="true">✦</span> 29 декабря</span>
+                <div class="plan-card">
+                  <span class="plan-index" aria-hidden="true">01</span>
+                  <span class="plan-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><use href="#p-bag"/></svg>
+                  </span>
+                  <h3>Закупиться и не забыть мандарины</h3>
+                  <p>Купите продукты для праздничного стола и возьмите мандаринов в двойном количестве. Половина исчезнет до праздника — это норма.</p>
+                </div>
+              </li>
+              <li class="plan-item reveal">
+                <span class="plan-day"><span aria-hidden="true">✦</span> 30 декабря</span>
+                <div class="plan-card">
+                  <span class="plan-index" aria-hidden="true">02</span>
+                  <span class="plan-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><use href="#p-moon"/></svg>
+                  </span>
+                  <h3>Сделать то, что может подождать</h3>
+                  <p>Соберите чизкейк и уберите в холодильник. Крокеты слепите и заморозьте. Курицу замаринуйте — пусть пропитывается.</p>
+                </div>
+              </li>
+              <li class="plan-item reveal">
+                <span class="plan-day"><span aria-hidden="true">✦</span> 31 декабря, утро</span>
+                <div class="plan-card">
+                  <span class="plan-index" aria-hidden="true">03</span>
+                  <span class="plan-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><use href="#p-pot"/></svg>
+                  </span>
+                  <h3>Отварить овощи и не паниковать</h3>
+                  <p>Сварите картофель, морковь и яйца для оливье. Остудите. Нарежьте всё заранее и уберите в контейнеры.</p>
+                </div>
+              </li>
+              <li class="plan-item reveal">
+                <span class="plan-day"><span aria-hidden="true">✦</span> 31 декабря, вечер</span>
+                <div class="plan-card">
+                  <span class="plan-index" aria-hidden="true">04</span>
+                  <span class="plan-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><use href="#p-star"/></svg>
+                  </span>
+                  <h3>Собрать, разогреть, включить гирлянду</h3>
+                  <p>Курицу — в духовку за 1,5 часа до гостей. Салаты заправьте в последний момент. Какао сварите, когда все уже сидят за столом.</p>
+                </div>
+              </li>
+            </ol>
+          </div>
 
           <aside class="plan-tip reveal">
             <span class="plan-tip-mark" aria-hidden="true">✦</span>
-            <p><strong>Правило Пушина:</strong> горячее должно выходить из духовки, когда гости уже сняли пальто. Тогда все думают, что вы готовили весь день. Пусть думают.</p>
+            <p><strong>Маленькая хитрость:</strong> горячее должно выходить из духовки, когда гости уже сняли пальто. Тогда все думают, что вы готовили весь день. Пусть думают.</p>
           </aside>
         </div>
       </section>
@@ -596,44 +724,61 @@
               Кто здесь <span class="accent-word">готовит</span>?
             </h2>
             <p class="about-lead">
-              Я Пушин — кот с деревянной ложкой и обострённым чувством прекрасного. Этот сайт — неофициальный фан-проект, собранный из любви к Пушину, мандаринам и красиво накрытым столам.
+              Я Пушин — кошка с деревянной ложкой и обострённым чувством прекрасного. Этот сайт — неофициальный фан-проект, собранный из любви к Пушин, мандаринам и красиво накрытым столам.
             </p>
             <p class="about-text">
-              Здесь нет сложных техник и продуктов, за которыми нужно ехать в другой город. Только рецепты, которые можно повторить на обычной кухне, даже если до этого вы уверенно умели только заваривать чай. Я проверял на людях. Люди довольны, просят добавки.
+              Здесь нет сложных техник и продуктов, за которыми нужно ехать в другой город. Только рецепты, которые можно повторить на обычной кухне, даже если до этого вы уверенно умели только заваривать чай. Я проверила всё на голодных гостях: они довольны и просят добавки.
             </p>
             <ul class="about-facts">
               <li><span class="fact-icon" aria-hidden="true">✓</span> проверено на голодных гостях</li>
               <li><span class="fact-icon" aria-hidden="true">✓</span> без редких продуктов</li>
               <li><span class="fact-icon" aria-hidden="true">✓</span> красиво без фотошопа</li>
             </ul>
+            <div class="about-actions">
+              <button class="btn btn-primary" type="button" data-chat-open aria-haspopup="dialog">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chat"/></svg>
+                Поговорить с Пушин
+              </button>
+              <a class="about-link" href="#recipes">или сразу к рецептам <span aria-hidden="true">→</span></a>
+            </div>
           </div>
 
           <div class="about-card reveal">
-            <span class="tape" aria-hidden="true"></span>
-            <div class="about-portrait">
-              <img src="images/about-pusheen-portrait.jpg" alt="Портрет Пушина в поварском колпаке с ложкой" width="560" height="560" loading="lazy" decoding="async">
+            <span class="cat-banner" aria-hidden="true"></span>
+            <div class="about-card-inner">
+              <span class="tape" aria-hidden="true"></span>
+              <div class="about-portrait">
+                <img src="images/about-pusheen-portrait.jpg" alt="Портрет Пушин в поварском колпаке с ложкой" width="560" height="560" loading="lazy" decoding="async">
+              </div>
+              <p class="about-signature">Пушин</p>
+              <p class="about-role">кошка-кондитер · главная по уюту</p>
+              <p class="about-quote">«Если сомневаетесь, добавьте ещё немного сливочного масла. Я всегда так делаю».</p>
+              <p class="about-stamp" aria-hidden="true">с теплом · Пушин</p>
             </div>
-            <p class="about-signature">Пушин</p>
-            <p class="about-role">кот-кондитер · главный по уюту</p>
-            <p class="about-quote">«Если сомневаетесь, добавьте ещё немного сливочного масла. Я всегда так делаю».</p>
+            <span class="cat-banner" aria-hidden="true"></span>
           </div>
         </div>
       </section>
     </main>
-
     <footer class="site-footer" id="footer">
       <div class="footer-glow" aria-hidden="true"></div>
       <div class="container footer-inner">
         <div class="footer-cta reveal">
           <p class="footer-eyebrow">до Нового года — считанные дни</p>
           <h2 class="footer-title">Пусть будет <span class="accent-word">вкусно</span>.</h2>
-          <p class="footer-lead">Я пошёл проверять, не растаял ли пломбир. Вы пока выбирайте рецепт — и не забудьте про мандарины.</p>
-          <a class="btn btn-primary" href="#recipes">
-            К рецептам
-            <span class="btn-arrow" aria-hidden="true">
-              <svg viewBox="0 0 20 20"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5"/></svg>
-            </span>
-          </a>
+          <p class="footer-lead">Пломбир в морозилке, мандарины на столе, гирлянда включена. Осталось выбрать рецепт — и, может быть, спросить меня, с чего начать.</p>
+          <div class="footer-actions">
+            <a class="btn btn-primary" href="#recipes">
+              К рецептам
+              <span class="btn-arrow" aria-hidden="true">
+                <svg viewBox="0 0 20 20"><use href="#i-arrow"/></svg>
+              </span>
+            </a>
+            <button class="btn btn-ghost" type="button" data-chat-open aria-haspopup="dialog">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chat"/></svg>
+              Спросить Пушин
+            </button>
+          </div>
         </div>
 
         <div class="footer-disclaimer">
@@ -641,14 +786,62 @@
         </div>
 
         <div class="footer-bottom">
-          <p>Сделано с любовью, мандаринами и одним очень ответственным котом.</p>
+          <p>Сделано с любовью, мандаринами и одной очень ответственной кошкой.</p>
           <p class="footer-credit">сайт собрал <span>@xupame</span></p>
           <a class="footer-top" href="#top">наверх <span aria-hidden="true">↑</span></a>
         </div>
       </div>
+      <div class="footer-band" aria-hidden="true"></div>
     </footer>
   </div>
 
+  <div class="chat-widget" data-chat>
+    <button class="chat-launcher" type="button" data-chat-launcher data-chat-open aria-expanded="false" aria-controls="chat-panel" aria-haspopup="dialog">
+      <span class="chat-launcher-avatar">
+        <img src="images/about-pusheen-portrait.jpg" alt="" width="560" height="560" loading="lazy" decoding="async">
+      </span>
+      <span class="chat-launcher-text">
+        <strong>Пушин</strong>
+        <small>подскажет рецепт</small>
+      </span>
+      <span class="chat-launcher-spark" aria-hidden="true">✦</span>
+    </button>
+
+    <section class="chat-panel" id="chat-panel" role="dialog" aria-labelledby="chat-title" data-chat-panel hidden>
+      <header class="chat-head">
+        <span class="chat-head-avatar">
+          <img src="images/about-pusheen-portrait.jpg" alt="" width="560" height="560" loading="lazy" decoding="async">
+          <span class="chat-online" aria-hidden="true"></span>
+        </span>
+        <div class="chat-head-text">
+          <h2 id="chat-title">Пушин</h2>
+          <p><span aria-hidden="true">✦</span> на кухне, готова помочь</p>
+        </div>
+        <button class="chat-close" type="button" data-chat-close aria-label="Закрыть чат">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-close"/></svg>
+        </button>
+      </header>
+
+      <div class="chat-log" data-chat-log role="log" aria-live="polite" aria-relevant="additions"></div>
+
+      <div class="chat-suggestions" data-chat-suggestions aria-label="Быстрые вопросы"></div>
+
+      <form class="chat-form" data-chat-form>
+        <label class="sr-only" for="chat-input">Ваш вопрос Пушин</label>
+        <input class="chat-input" id="chat-input" type="text" name="message" placeholder="Что приготовить?" autocomplete="off" maxlength="300" data-chat-input>
+        <button class="chat-send" type="submit" aria-label="Отправить сообщение" data-chat-send>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-send"/></svg>
+        </button>
+      </form>
+      <p class="chat-footnote">Работаю прямо в браузере: без отправки данных и без ключей. Проверяйте аллергены и продукты.</p>
+    </section>
+  </div>
+
   <script src="script.js" defer></script>
+  <script src="chat.js" defer></script>
 </body>
 </html>
+
+
+
+
