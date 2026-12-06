@@ -18,31 +18,51 @@
 
     return forms[2];
   };
+  const escapeHtml = (value) =>
+    String(value).replace(/[&<>"']/g, (character) => {
+      const map = {
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;",
+      };
+
+      return map[character];
+    });
 
   /* ------------------------------------------------------------------------
-     Снег и звёзды
+     Снег
      ------------------------------------------------------------------------ */
 
   const snowLayer = document.querySelector("[data-snow]");
 
   if (snowLayer && !reduceMotion) {
     const width = window.innerWidth;
-    const count = width < 620 ? 16 : width < 1100 ? 24 : 32;
+    const count = width < 620 ? 15 : width < 1100 ? 22 : 30;
     const fragment = document.createDocumentFragment();
 
     for (let i = 0; i < count; i += 1) {
       const flake = document.createElement("span");
-      const ornate = i % 7 === 0;
-      const size = ornate ? random(11, 18) : random(3, 7);
+      const ornate = i % 6 === 0;
 
-      flake.className = ornate ? "snowflake is-flake" : "snowflake";
+      flake.className = ornate ? "snowflake is-glyph" : "snowflake";
       flake.style.setProperty("--x", `${random(1, 99).toFixed(2)}%`);
-      flake.style.setProperty("--s", `${size.toFixed(1)}px`);
-      flake.style.setProperty("--o", random(0.38, 0.88).toFixed(2));
-      flake.style.setProperty("--dur", `${random(13, 26).toFixed(1)}s`);
-      flake.style.setProperty("--delay", `${random(-24, -1).toFixed(1)}s`);
-      flake.style.setProperty("--drift", `${random(-46, 46).toFixed(0)}px`);
-      flake.style.setProperty("--spin", `${random(160, 620).toFixed(0)}deg`);
+      flake.style.setProperty("--s", `${(ornate ? random(9, 15) : random(3, 7)).toFixed(1)}px`);
+      flake.style.setProperty("--o", random(0.35, 0.85).toFixed(2));
+      flake.style.setProperty("--dur", `${random(16, 30).toFixed(1)}s`);
+      flake.style.setProperty("--delay", `${random(-30, -1).toFixed(1)}s`);
+      const drift = random(-70, 70);
+      const spin = random(120, 520);
+
+      flake.style.setProperty("--drift", `${drift.toFixed(0)}px`);
+      flake.style.setProperty("--drift-end", `${(drift * -0.4).toFixed(0)}px`);
+      flake.style.setProperty("--spin", `${spin.toFixed(0)}deg`);
+      flake.style.setProperty("--spin-mid", `${(spin / 2).toFixed(0)}deg`);
+
+      if (ornate) {
+        flake.textContent = "❄";
+      }
 
       fragment.appendChild(flake);
     }
@@ -50,31 +70,8 @@
     snowLayer.appendChild(fragment);
   }
 
-  const starLayer = document.querySelector("[data-stars]");
-
-  if (starLayer && !reduceMotion) {
-    const fragment = document.createDocumentFragment();
-    const count = window.innerWidth < 620 ? 10 : 17;
-
-    for (let i = 0; i < count; i += 1) {
-      const star = document.createElement("span");
-      const spark = i % 6 === 0;
-
-      star.className = `star${i % 5 === 0 ? " is-pink" : ""}${spark ? " is-spark" : ""}`;
-      star.style.setProperty("--x", `${random(3, 96).toFixed(1)}%`);
-      star.style.setProperty("--y", `${random(8, 92).toFixed(1)}%`);
-      star.style.setProperty("--s", `${(spark ? random(9, 13) : random(2, 4.2)).toFixed(1)}px`);
-      star.style.setProperty("--dur", `${random(3.6, 8.5).toFixed(1)}s`);
-      star.style.setProperty("--delay", `${random(-7, -0.2).toFixed(1)}s`);
-
-      fragment.appendChild(star);
-    }
-
-    starLayer.appendChild(fragment);
-  }
-
   /* ------------------------------------------------------------------------
-     Шапка, прогресс прокрутки и подсветка навигации
+     Шапка и прогресс прокрутки
      ------------------------------------------------------------------------ */
 
   const header = document.querySelector("[data-header]");
@@ -167,7 +164,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     Мягкое появление при прокрутке
+     Мягкое появление
      ------------------------------------------------------------------------ */
 
   const reveals = document.querySelectorAll(".reveal");
@@ -191,178 +188,556 @@
   }
 
   /* ------------------------------------------------------------------------
-     Фотографии: показываем кадр, когда он загрузился
+     Книга рецептов
      ------------------------------------------------------------------------ */
 
-  document.querySelectorAll("[data-photo]").forEach((image) => {
-    const frame = image.closest("[data-photo-frame]");
+  const bookEl = document.querySelector("[data-book]");
+  const coverEl = document.querySelector("[data-book-cover]");
+  const pagesEl = document.querySelector("[data-book-pages]");
+  const tabsEl = document.querySelector("[data-book-tabs]");
+  const listEl = document.querySelector("[data-book-list]");
+  const detailEl = document.querySelector("[data-book-detail]");
+  const statusEl = document.querySelector("[data-book-status]");
+  const openBtn = document.querySelector("[data-book-open]");
+  const closeBtn = document.querySelector("[data-book-close]");
+  const totalEl = document.querySelector("[data-book-total]");
 
-    if (!frame) {
-      return;
+  const categories = Array.isArray(window.PUSHEEN_CATEGORIES) ? window.PUSHEEN_CATEGORIES : [];
+  const recipes = Array.isArray(window.PUSHEEN_RECIPES) ? window.PUSHEEN_RECIPES : [];
+
+  if (
+    bookEl &&
+    coverEl &&
+    pagesEl &&
+    tabsEl &&
+    listEl &&
+    detailEl &&
+    recipes.length > 0
+  ) {
+    const storageKey = "pusheen-book-favorites";
+    const state = {
+      category: "all",
+      favoritesOnly: false,
+      activeId: recipes[0].id,
+    };
+    let saved = new Set();
+
+    try {
+      const stored = JSON.parse(window.localStorage.getItem(storageKey) || "[]");
+      if (Array.isArray(stored)) {
+        saved = new Set(stored.filter((id) => recipes.some((recipe) => recipe.id === id)));
+      }
+    } catch (error) {
+      saved = new Set();
     }
 
-    const showPhoto = () => {
-      frame.classList.add("has-image");
-    };
-
-    if (image.complete && image.naturalWidth > 0) {
-      showPhoto();
-    } else {
-      image.addEventListener("load", showPhoto, { once: true });
-      image.addEventListener(
-        "error",
-        () => frame.classList.remove("has-image"),
-        { once: true }
-      );
-    }
-  });
-
-  /* ------------------------------------------------------------------------
-     Открытым держим только один рецепт
-     ------------------------------------------------------------------------ */
-
-  const recipes = document.querySelectorAll(".recipe-more");
-
-  recipes.forEach((details) => {
-    details.addEventListener("toggle", () => {
-      if (!details.open) {
-        return;
-      }
-
-      recipes.forEach((other) => {
-        if (other !== details) {
-          other.open = false;
-        }
-      });
-    });
-  });
-
-  /* ------------------------------------------------------------------------
-     Фильтр рецептов
-     ------------------------------------------------------------------------ */
-
-  const filterButtons = Array.from(document.querySelectorAll("[data-filter]"));
-  const recipeCards = Array.from(document.querySelectorAll("[data-recipe-card]"));
-  const chatCard = document.querySelector("[data-chat-card]");
-  const filterStatus = document.querySelector("[data-filter-status]");
-  const filterCount = document.querySelector(".filter-count");
-
-  filterButtons.forEach((button) => {
-    button.addEventListener("click", () => {
-      const filter = button.dataset.filter;
-      let visibleCount = 0;
-
-      filterButtons.forEach((other) => {
-        const active = other === button;
-        other.classList.toggle("is-active", active);
-        other.setAttribute("aria-pressed", String(active));
-      });
-
-      recipeCards.forEach((card) => {
-        const visible = filter === "all" || card.dataset.category === filter;
-        card.hidden = !visible;
-
-        if (visible) {
-          visibleCount += 1;
-          card.classList.add("is-visible");
-        }
-      });
-
-      if (chatCard) {
-        chatCard.hidden = filter !== "all";
-      }
-
-      if (filterCount) {
-        filterCount.textContent = `${visibleCount} ${plural(visibleCount, ["блюдо", "блюда", "блюд"])}`;
-      }
-
-      if (filterStatus) {
-        filterStatus.textContent = `Показано ${visibleCount} ${plural(visibleCount, ["рецепт", "рецепта", "рецептов"])}`;
-      }
-    });
-  });
-
-  /* ------------------------------------------------------------------------
-     Избранное
-     ------------------------------------------------------------------------ */
-
-  const storageKey = "pusheen-new-year-favorites";
-  let savedRecipes = new Set();
-
-  try {
-    const stored = JSON.parse(window.localStorage.getItem(storageKey) || "[]");
-    savedRecipes = new Set(Array.isArray(stored) ? stored : []);
-  } catch (error) {
-    savedRecipes = new Set();
-  }
-
-  document.querySelectorAll("[data-save]").forEach((button) => {
-    const id = button.dataset.save;
-    const defaultLabel = button.getAttribute("aria-label") || "Сохранить рецепт";
-
-    const paint = (saved) => {
-      button.classList.toggle("is-saved", saved);
-      button.setAttribute("aria-pressed", String(saved));
-      button.setAttribute(
-        "aria-label",
-        saved
-          ? defaultLabel.replace("Сохранить рецепт", "Убрать из избранного")
-          : defaultLabel
-      );
-    };
-
-    paint(savedRecipes.has(id));
-
-    button.addEventListener("click", () => {
-      if (savedRecipes.has(id)) {
-        savedRecipes.delete(id);
-      } else {
-        savedRecipes.add(id);
-      }
-
-      paint(savedRecipes.has(id));
-
+    const persistSaved = () => {
       try {
-        window.localStorage.setItem(storageKey, JSON.stringify(Array.from(savedRecipes)));
+        window.localStorage.setItem(storageKey, JSON.stringify(Array.from(saved)));
       } catch (error) {
         /* localStorage может быть недоступен — избранное просто не сохранится. */
       }
+    };
+
+    const visibleRecipes = () =>
+      recipes.filter((recipe) => {
+        const inCategory = state.category === "all" || recipe.category === state.category;
+        const inFavorites = !state.favoritesOnly || saved.has(recipe.id);
+
+        return inCategory && inFavorites;
+      });
+
+    const categoryName = (id) => {
+      const category = categories.find((item) => item.id === id);
+
+      return category ? category.name : "Рецепт";
+    };
+
+    const isMobileLayout = () => window.matchMedia("(max-width: 960px)").matches;
+
+    /* ---------- Обложка ---------- */
+
+    let isOpen = false;
+
+    const syncCoverState = () => {
+      if (openBtn) {
+        openBtn.setAttribute("aria-expanded", String(isOpen));
+      }
+    };
+
+    const openBook = ({ focus = true } = {}) => {
+      if (isOpen) {
+        return;
+      }
+
+      isOpen = true;
+      bookEl.classList.remove("is-closing");
+      coverEl.style.removeProperty("transform");
+      pagesEl.hidden = false;
+      pagesEl.inert = false;
+      pagesEl.removeAttribute("inert");
+      coverEl.setAttribute("aria-hidden", "true");
+      coverEl.inert = true;
+      bookEl.classList.add("is-open");
+      syncCoverState();
+
+      window.setTimeout(() => {
+        if (isOpen) {
+          coverEl.hidden = true;
+        }
+      }, reduceMotion ? 30 : 900);
+
+      if (focus) {
+        window.setTimeout(() => {
+          const active = listEl.querySelector(".book-item.is-active") || listEl.querySelector(".book-item");
+          if (active) {
+            active.focus({ preventScroll: true });
+          }
+        }, reduceMotion ? 20 : 700);
+      }
+    };
+
+    const closeBook = ({ focus = true } = {}) => {
+      if (!isOpen) {
+        return;
+      }
+
+      isOpen = false;
+      bookEl.classList.remove("is-open");
+      bookEl.classList.add("is-closing");
+      coverEl.style.removeProperty("transform");
+      coverEl.hidden = false;
+      coverEl.inert = false;
+      coverEl.removeAttribute("aria-hidden");
+      pagesEl.inert = true;
+      pagesEl.setAttribute("inert", "");
+      syncCoverState();
+
+      window.setTimeout(() => {
+        if (!isOpen) {
+          pagesEl.hidden = true;
+          bookEl.classList.remove("is-closing");
+        }
+      }, reduceMotion ? 30 : 620);
+
+      if (focus) {
+        window.setTimeout(() => {
+          if (openBtn) {
+            openBtn.focus({ preventScroll: true });
+          }
+        }, reduceMotion ? 30 : 640);
+      }
+
+      try {
+        window.history.replaceState(null, "", `${window.location.pathname}${window.location.search}#book`);
+      } catch (error) {
+        /* history может быть недоступен в file-контексте. */
+      }
+    };
+
+    if (openBtn) {
+      openBtn.addEventListener("click", () => openBook());
+    }
+
+    if (closeBtn) {
+      closeBtn.addEventListener("click", () => closeBook());
+    }
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && isOpen) {
+        closeBook();
+      }
     });
-  });
 
-  /* ------------------------------------------------------------------------
-     Лёгкий наклон карточек на устройствах с мышью
-     ------------------------------------------------------------------------ */
+    /* ---------- Разделы и список ---------- */
 
-  if (!reduceMotion && finePointer) {
-    document.querySelectorAll("[data-tilt]").forEach((card) => {
-      let frame = 0;
+    const chips = [];
 
-      card.addEventListener("pointermove", (event) => {
-        if (frame) {
+    const syncChips = () => {
+      chips.forEach((chip) => {
+        const value = chip.dataset.chip;
+        const active = value === "favorites"
+          ? state.favoritesOnly
+          : !state.favoritesOnly && value === state.category;
+
+        chip.classList.toggle("is-active", active);
+        chip.setAttribute("aria-pressed", String(active));
+      });
+    };
+
+    const setFilter = (value) => {
+      if (value === "favorites") {
+        state.favoritesOnly = !state.favoritesOnly;
+      } else {
+        state.favoritesOnly = false;
+        state.category = value;
+      }
+
+      syncChips();
+      renderList(true);
+    };
+
+    const makeChip = (label, value, withHeart = false) => {
+      const chip = document.createElement("button");
+      chip.type = "button";
+      chip.className = `book-chip${withHeart ? " book-chip--fav" : ""}`;
+      chip.dataset.chip = value;
+      chip.setAttribute("aria-pressed", "false");
+
+      if (withHeart) {
+        chip.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-heart"/></svg>';
+        chip.appendChild(document.createTextNode(label));
+      } else {
+        chip.textContent = label;
+      }
+
+      chip.addEventListener("click", () => setFilter(value));
+      chips.push(chip);
+
+      return chip;
+    };
+
+    tabsEl.appendChild(makeChip("Все", "all"));
+    categories.forEach((category) => {
+      tabsEl.appendChild(makeChip(category.short || category.name, category.id));
+    });
+    tabsEl.appendChild(makeChip("Избранное", "favorites", true));
+
+    const updateTotal = () => {
+      if (totalEl) {
+        totalEl.textContent = `${recipes.length} ${plural(recipes.length, ["рецепт", "рецепта", "рецептов"])}`;
+      }
+    };
+
+    const renderEmptyDetail = () => {
+      detailEl.innerHTML = `
+        <div class="recipe-sheet recipe-sheet--empty">
+          <div>
+            <span aria-hidden="true">✦</span>
+            <p>${state.favoritesOnly ? "В избранном пока пусто. Откройте любой рецепт и нажмите на сердечко — он появится здесь." : "В этом разделе пока нет рецептов."}</p>
+          </div>
+        </div>`;
+    };
+
+    const renderDetail = (animate) => {
+      const recipe = recipes.find((item) => item.id === state.activeId);
+
+      if (!recipe) {
+        renderEmptyDetail();
+        return;
+      }
+
+      const items = visibleRecipes();
+      const index = items.findIndex((item) => item.id === recipe.id);
+      const savedNow = saved.has(recipe.id);
+      const ingredients = recipe.ingredients
+        .map((item) => `<li>${escapeHtml(item)}</li>`)
+        .join("");
+      const steps = recipe.steps
+        .map((item) => `<li>${escapeHtml(item)}</li>`)
+        .join("");
+
+      detailEl.innerHTML = `
+        <article class="recipe-sheet">
+          <div class="recipe-top">
+            <div class="recipe-heading">
+              <p class="recipe-meta">
+                <span class="recipe-chip">${escapeHtml(categoryName(recipe.category))}</span>
+                <span class="recipe-time">
+                  <svg viewBox="0 0 20 20" aria-hidden="true"><use href="#i-clock"/></svg>
+                  ${escapeHtml(recipe.time)}
+                </span>
+              </p>
+              <h3 class="recipe-name" id="recipe-name">${escapeHtml(recipe.name)}</h3>
+              <p class="recipe-desc">${escapeHtml(recipe.description)}</p>
+            </div>
+            <figure class="recipe-photo">
+              <img src="images/recipe-pusheen.png" alt="Пушин на новогодней кухне" width="708" height="656" loading="lazy" decoding="async">
+              <figcaption>готовит Пушин</figcaption>
+            </figure>
+          </div>
+          <div class="recipe-cols">
+            <section class="recipe-ingredients">
+              <h4>Понадобится</h4>
+              <ul>${ingredients}</ul>
+            </section>
+            <section class="recipe-steps">
+              <h4>Как готовить</h4>
+              <ol>${steps}</ol>
+            </section>
+          </div>
+          ${recipe.tip ? `<p class="recipe-tip"><b>Совет Пушин</b>${escapeHtml(recipe.tip)}</p>` : ""}
+          <div class="recipe-actions">
+            <button class="save-recipe${savedNow ? " is-saved" : ""}" type="button" data-save-recipe aria-pressed="${savedNow}">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-heart"/></svg>
+              <span>${savedNow ? "В избранном" : "В избранное"}</span>
+            </button>
+            <div class="recipe-pager">
+              <button class="pager-btn" type="button" data-prev aria-label="Предыдущий рецепт" ${index <= 0 ? "disabled" : ""}>
+                <svg viewBox="0 0 20 20" aria-hidden="true"><use href="#i-left"/></svg>
+              </button>
+              <span class="pager-count">${index >= 0 ? index + 1 : 0} / ${items.length}</span>
+              <button class="pager-btn" type="button" data-next aria-label="Следующий рецепт" ${index < 0 || index >= items.length - 1 ? "disabled" : ""}>
+                <svg viewBox="0 0 20 20" aria-hidden="true"><use href="#i-right"/></svg>
+              </button>
+            </div>
+          </div>
+        </article>`;
+
+      const saveButton = detailEl.querySelector("[data-save-recipe]");
+      if (saveButton) {
+        saveButton.addEventListener("click", () => toggleSaved(recipe.id));
+      }
+
+      const prevButton = detailEl.querySelector("[data-prev]");
+      if (prevButton) {
+        prevButton.addEventListener("click", () => movePage(-1));
+      }
+
+      const nextButton = detailEl.querySelector("[data-next]");
+      if (nextButton) {
+        nextButton.addEventListener("click", () => movePage(1));
+      }
+
+      if (animate && !reduceMotion) {
+        detailEl.classList.remove("is-turning");
+        void detailEl.offsetWidth;
+        detailEl.classList.add("is-turning");
+        window.setTimeout(() => detailEl.classList.remove("is-turning"), 520);
+      }
+
+      if (statusEl) {
+        statusEl.textContent = `Открыт рецепт: ${recipe.name}. ${index >= 0 ? index + 1 : 0} из ${items.length}.`;
+      }
+    };
+
+    const renderList = (animate) => {
+      const items = visibleRecipes();
+
+      listEl.innerHTML = "";
+
+      if (items.length === 0) {
+        const empty = document.createElement("li");
+        empty.className = "book-empty";
+        const text = document.createElement("p");
+        text.textContent = state.favoritesOnly
+          ? "В избранном пока пусто. Нажмите на сердечко в рецепте — и он появится здесь."
+          : "В этом разделе пока нет рецептов.";
+
+        empty.appendChild(text);
+
+        if (state.favoritesOnly) {
+          const reset = document.createElement("p");
+          const resetButton = document.createElement("button");
+          resetButton.type = "button";
+          resetButton.textContent = "Показать все рецепты";
+          resetButton.addEventListener("click", () => setFilter("all"));
+          reset.appendChild(resetButton);
+          empty.appendChild(reset);
+        }
+
+        listEl.appendChild(empty);
+        state.activeId = "";
+        renderEmptyDetail();
+        updateTotal();
+        return;
+      }
+
+      if (!items.some((recipe) => recipe.id === state.activeId)) {
+        state.activeId = items[0].id;
+      }
+
+      const fragment = document.createDocumentFragment();
+
+      items.forEach((recipe) => {
+        const item = document.createElement("li");
+        const button = document.createElement("button");
+        const globalIndex = recipes.findIndex((entry) => entry.id === recipe.id) + 1;
+        const active = recipe.id === state.activeId;
+
+        button.type = "button";
+        button.className = "book-item";
+        button.dataset.recipeId = recipe.id;
+        button.classList.toggle("is-active", active);
+        button.classList.toggle("is-saved", saved.has(recipe.id));
+        button.setAttribute("aria-current", active ? "true" : "false");
+        button.title = recipe.name;
+
+        const number = document.createElement("span");
+        number.className = "book-item-num";
+        number.setAttribute("aria-hidden", "true");
+        number.textContent = String(globalIndex).padStart(2, "0");
+
+        const name = document.createElement("span");
+        name.className = "book-item-name";
+        name.textContent = recipe.name;
+
+        const heart = document.createElement("span");
+        heart.className = "book-item-heart";
+        heart.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-heart"/></svg>';
+
+        const time = document.createElement("span");
+        time.className = "book-item-time";
+        time.textContent = recipe.time;
+
+        button.append(number, name, heart, time);
+        button.addEventListener("click", () => {
+          selectRecipe(recipe.id, { animate: true, scroll: true });
+        });
+
+        item.appendChild(button);
+        fragment.appendChild(item);
+      });
+
+      listEl.appendChild(fragment);
+      updateTotal();
+      renderDetail(animate);
+    };
+
+    const scrollActiveIntoView = () => {
+      const active = listEl.querySelector(".book-item.is-active");
+
+      if (!active) {
+        return;
+      }
+
+      const listRect = listEl.getBoundingClientRect();
+      const itemRect = active.getBoundingClientRect();
+
+      if (itemRect.top < listRect.top) {
+        listEl.scrollTop -= listRect.top - itemRect.top + 8;
+      } else if (itemRect.bottom > listRect.bottom) {
+        listEl.scrollTop += itemRect.bottom - listRect.bottom + 8;
+      }
+    };
+
+    const selectRecipe = (id, { animate = true, scroll = false } = {}) => {
+      if (!visibleRecipes().some((recipe) => recipe.id === id)) {
+        return;
+      }
+
+      state.activeId = id;
+
+      listEl.querySelectorAll(".book-item").forEach((button) => {
+        const active = button.dataset.recipeId === id;
+        button.classList.toggle("is-active", active);
+        button.setAttribute("aria-current", active ? "true" : "false");
+      });
+
+      scrollActiveIntoView();
+      renderDetail(animate);
+
+      try {
+        window.history.replaceState(null, "", `#recipe-${id}`);
+      } catch (error) {
+        /* history может быть недоступен в file-контексте. */
+      }
+
+      if (scroll && isMobileLayout()) {
+        window.setTimeout(() => {
+          detailEl.scrollIntoView({
+            behavior: reduceMotion ? "auto" : "smooth",
+            block: "start",
+          });
+        }, 70);
+      }
+    };
+
+    const movePage = (direction) => {
+      const items = visibleRecipes();
+      const index = items.findIndex((item) => item.id === state.activeId);
+      const next = items[index + direction];
+
+      if (next) {
+        selectRecipe(next.id, { animate: true });
+      }
+    };
+
+    const toggleSaved = (id) => {
+      if (saved.has(id)) {
+        saved.delete(id);
+      } else {
+        saved.add(id);
+      }
+
+      persistSaved();
+
+      const savedNow = saved.has(id);
+      const saveButton = detailEl.querySelector("[data-save-recipe]");
+
+      if (saveButton) {
+        saveButton.classList.toggle("is-saved", savedNow);
+        saveButton.setAttribute("aria-pressed", String(savedNow));
+        const label = saveButton.querySelector("span");
+        if (label) {
+          label.textContent = savedNow ? "В избранном" : "В избранное";
+        }
+      }
+
+      const listButton = listEl.querySelector(`[data-recipe-id="${id}"]`);
+      if (listButton) {
+        listButton.classList.toggle("is-saved", savedNow);
+      }
+
+      if (state.favoritesOnly && !savedNow) {
+        renderList(true);
+      }
+    };
+
+    if (statusEl) {
+      statusEl.setAttribute("aria-live", "polite");
+    }
+
+    /* ---------- Первое открытие и адресная строка ---------- */
+
+    let initialRecipe = null;
+
+    try {
+      const hash = window.decodeURIComponent(window.location.hash);
+      if (hash.startsWith("#recipe-")) {
+        const id = hash.slice("#recipe-".length);
+        if (recipes.some((recipe) => recipe.id === id)) {
+          initialRecipe = id;
+        }
+      }
+    } catch (error) {
+      initialRecipe = null;
+    }
+
+    if (initialRecipe) {
+      state.activeId = initialRecipe;
+    }
+
+    syncChips();
+    renderList(false);
+
+    if (initialRecipe) {
+      openBook({ focus: false });
+      window.setTimeout(() => {
+        bookEl.scrollIntoView({ behavior: "auto", block: "start" });
+      }, 80);
+    }
+
+    /* ---------- Лёгкий наклон обложки на устройствах с мышью ---------- */
+
+    if (!reduceMotion && finePointer) {
+      coverEl.addEventListener("pointermove", (event) => {
+        if (isOpen) {
           return;
         }
 
-        frame = window.requestAnimationFrame(() => {
-          const rect = card.getBoundingClientRect();
-          const x = (event.clientX - rect.left) / rect.width;
-          const y = (event.clientY - rect.top) / rect.height;
+        const rect = coverEl.getBoundingClientRect();
+        const x = (event.clientX - rect.left) / rect.width;
+        const y = (event.clientY - rect.top) / rect.height;
 
-          card.style.setProperty("--rx", `${((0.5 - y) * 3.2).toFixed(2)}deg`);
-          card.style.setProperty("--ry", `${((x - 0.5) * 3.2).toFixed(2)}deg`);
-          frame = 0;
-        });
+        coverEl.style.transform = `rotateX(${((0.5 - y) * 2.4).toFixed(2)}deg) rotateY(${((x - 0.5) * 2.4).toFixed(2)}deg)`;
       });
 
-      card.addEventListener("pointerleave", () => {
-        if (frame) {
-          window.cancelAnimationFrame(frame);
-          frame = 0;
+      coverEl.addEventListener("pointerleave", () => {
+        if (!isOpen) {
+          coverEl.style.removeProperty("transform");
         }
-
-        card.style.removeProperty("--rx");
-        card.style.removeProperty("--ry");
       });
-    });
+    }
   }
 })();
